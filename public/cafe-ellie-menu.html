@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Menu | Ellie</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#333024",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#dec1aa",
+              "tertiary-fixed-dim": "#ccc6b4",
+              "surface-container": "#f4eedb",
+              "secondary-container": "#fcddc5",
+              "tertiary-fixed": "#e9e2d0",
+              "primary-fixed": "#c9f236",
+              "on-surface-variant": "#4e453e",
+              "inverse-surface": "#333024",
+              "on-primary-fixed": "#171e00",
+              "primary-container": "#283400",
+              "on-secondary-fixed": "#28180a",
+              "outline-variant": "#d2c4bb",
+              "surface-variant": "#e9e2d0",
+              "on-primary": "#ffffff",
+              "surface-dim": "#e0dac7",
+              "surface-bright": "#fff9eb",
+              "inverse-primary": "#aed50d",
+              "surface-tint": "#526600",
+              "outline": "#80756d",
+              "on-primary-fixed-variant": "#3d4d00",
+              "surface-container-low": "#faf3e0",
+              "on-background": "#1e1c10",
+              "on-tertiary-container": "#9d9887",
+              "on-secondary-fixed-variant": "#574331",
+              "on-secondary": "#ffffff",
+              "background": "#fff9eb",
+              "on-tertiary-fixed-variant": "#4a4739",
+              "error-container": "#ffdad6",
+              "surface": "#fff9eb",
+              "secondary-fixed": "#fcddc5",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e9e2d0",
+              "secondary": "#705a47",
+              "primary": "#161e00",
+              "on-error-container": "#93000a",
+              "on-surface": "#1e1c10",
+              "on-secondary-container": "#77604d",
+              "tertiary": "#1e1b10",
+              "inverse-on-surface": "#f7f0de",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#aed50d",
+              "on-tertiary-fixed": "#1e1c10",
+              "on-primary-container": "#84a300",
+              "surface-container-high": "#efe8d5"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fff9eb]/80 dark:bg-[#161e00]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(30,28,16,0.06)]">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<button class="hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<span class="material-symbols-outlined text-[#161e00] dark:text-[#fff9eb]" data-icon="menu">menu</span>
+</button>
+<h1 class="font-serif italic text-2xl tracking-tight text-[#161e00] dark:text-[#fff9eb]">Ellie</h1>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant/20 hover:opacity-80 transition-opacity active:scale-95 duration-200">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd0mBlQUn8vOIFRXr5xC_kUDqBZjMMabeUJQTGO5cwW0XyZKVxkeHmNrs1PW1nLxclhdzS2mx6OxKe093jOV1jSB54diDpnH6JMlUzL70Nfg4a0zAtzE2g8ACzzMAnOQFn7qHa5TYNrqnxzIn7PMte9O5C0xUUFMn9Fk6YyfPI_6ieFIl42rjWQXaV-7E__xNwsfJsIl8RM5mNmqTHLGrWJItKVGtu1ud7l-AjsamZO3ahWW-9GDcLyTKHWXjHJQeGLd1u5LOmaGM"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto">
+<!-- Page Title & Toss-style Tabs -->
+<section class="mb-12">
+<h2 class="font-headline text-4xl font-bold mb-8 text-primary">Our Curation</h2>
+<nav class="flex gap-2 overflow-x-auto no-scrollbar py-2 sticky top-16 z-40 bg-background/95 backdrop-blur-sm -mx-6 px-6">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-bold text-sm transition-all whitespace-nowrap active:scale-95">All</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest transition-all whitespace-nowrap active:scale-95">Coffee</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest transition-all whitespace-nowrap active:scale-95">Dessert</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest transition-all whitespace-nowrap active:scale-95">Brunch</button>
+<button class="px-6 py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-medium text-sm hover:bg-surface-container-highest transition-all whitespace-nowrap active:scale-95">Seasonal</button>
+</nav>
+</section>
+<!-- Seasonal Specials (Hero Card) -->
+<section class="mb-16">
+<div class="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden bg-surface-container group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Rich seasonal pour over coffee with autumn leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU-KdTSIg05qay6qMI6eD5ZmQlYomKLUsSSJxihRjYJdLQtiyDz8rNppEh860rgcKFW5peB1MfAzvnJUOAP9tc7Sswftq9ajS59EKL3aP0qq3UKezyjWb11fJnqD7c98hq13GPxzJ3TS0fE_mzH75Yvas_HYtHmA2JWdKtXXYyvNdoo3EiqDThc9xc-btYFNeELF7s6pt2lVM0u7U6s3jewipQD9rBXI5roqI4quXyOAyVLdOcjso_KJrR6TdPfamcQNhUtIZypMM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="inline-block px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label text-[10px] uppercase tracking-widest rounded-full mb-3">Seasonal Special</span>
+<h3 class="font-headline text-3xl md:text-4xl text-white mb-2 italic">Maple Wood Smoked Latte</h3>
+<p class="text-white/80 font-body text-sm max-w-md">가을의 깊은 풍미를 담은 메이플 훈연 라떼. 은은한 나무향과 달콤한 시럽의 조화.</p>
+</div>
+<div class="absolute top-8 right-8 bg-white/20 backdrop-blur-md rounded-full px-4 py-2 border border-white/20">
+<span class="text-white font-bold">₩ 7,500</span>
+</div>
+</div>
+</section>
+<!-- Bento Grid Menu Items -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Item 1 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col gap-4 group transition-all hover:translate-y-[-4px]">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Classic caffe latte with artistic tulip latte art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3GJmM6XJtEbkDvm3naL2oz2yMD3rSctBHwh-yUZL-oWqu7chuT1NHsV8EnmNfBILbOVT7XEaP1csGEUFdSlzt-U0QCmKjcbTvKxmwh5Y4vf1Az06lpiKxZ-xIJC_zAulszhO89_UUv8cw3dDATHzfllY0W78_nd6VBaqIIonnohthE2pmF_GFJqOxbcwGoRO77YCJoA21b7SDTcdMMHdOG4Mcqgz7HVXGkVe9veo_m1Wi-Fc_438KnnsDiDfUcZYuc7Z4fHcpF_Q"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline text-xl text-primary font-bold">Signature Latte</h4>
+<span class="text-secondary font-semibold">₩ 6,000</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">엘리만의 고소한 숙성 우유로 만든 시그니처 라떼.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col gap-4 group transition-all hover:translate-y-[-4px]">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Golden brown glazed donut with sprinkles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzNR0VHSdB-zD1ZxY4FuTkcDsZ1IJJB-TCH4TG-W9yDdU6S8ERVKxy7HNVj-VzDRtY7b1ccGBx8246hfU6UqkoYjgkYWoW6x3WBpCXSDmMQ30X8T105fZT4UhPRIiCmCEPJCAPjkxyArnnHVc-T9aTNyKytESyndPzTf5TOZ9JdNcFcxT6qu1YepNoeRfTGqiQRDmqLS5-8Y8o1slj_KyqnCRPURfOLZ6Gs-OAcrZhvit-lCjWgitU6UL9Sv9z_DLFYUM7ms5gXMQ"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline text-xl text-primary font-bold">Crème Brûlée Donut</h4>
+<span class="text-secondary font-semibold">₩ 4,500</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">바삭한 설탕 코팅과 진한 커스터드 크림의 만남.</p>
+</div>
+</div>
+<!-- Item 3 (Large Asymmetric) -->
+<div class="md:col-span-2 bg-surface-container-low rounded-3xl p-8 flex flex-col md:flex-row gap-8 group cursor-pointer border border-transparent hover:border-outline-variant/20 transition-all">
+<div class="flex-1 flex flex-col justify-center">
+<span class="text-primary-fixed-dim font-label text-[10px] uppercase tracking-widest mb-4">Chef's Choice</span>
+<h4 class="font-headline text-3xl text-primary font-bold mb-3 italic">Avocado Garden Toast</h4>
+<p class="text-on-surface-variant text-base leading-relaxed mb-6">신선한 아보카도와 수란, 제철 허브가 어우러진 건강한 브런치 메뉴.</p>
+<div class="flex items-center gap-4">
+<span class="text-2xl font-bold text-primary">₩ 14,500</span>
+<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-bold text-sm active:scale-95 transition-all">Quick Book</button>
+</div>
+</div>
+<div class="w-full md:w-1/2 aspect-square rounded-2xl overflow-hidden shadow-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Fresh avocado toast with poached egg and microgreens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMWBMK-KyMlGinIWIxm3Tc7i2iFaRpojMUiZ6Asd8LJFuRgVn8Rakb_I57JFUn41xetgaHm0RP8OKkoXXbz0UB-4PsWa97CHFli_tw5rYVLg4Tjku7fq54IxGEmraksmREj0kkjXR3gKipChkcleF6hBmzoow4pj938Qfth9NhZGVmzxCECoYlhWjueOqiif7SIDr1ySE0OE0i5w-3ItnTbh150sNJd69ACOPmYvWhwzBvQoHHumxYY2w1xZJCgoijI8gizUSTrA8"/>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col gap-4 group transition-all hover:translate-y-[-4px]">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Ethiopia single origin hand drip coffee in ceramic cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz7InPYG0mQbQVG9cJAfAxQ4m2xongvXk0Vk-GpUfTzIo57ycXQ2aAxXprMDzqh2gGoQDNAfkXmGh3g0LBaYnnehHzd6jyRZrptOWNUra0uKyUn5Fvrs2wnTtCFP1fkvzg9xpOIUVGgn-6mNZs0n7n0LAAer4Nsd4CJz6wySFdArm2Odit2M1y_Bx8i4UB3Qtd82iyTrduj2s1fBzFTeHfzUi0PdAExHpOiLrPDDQ5xbLzKbaGyX-1euiHok-Y6Lm6LtLVm0jbMgY"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline text-xl text-primary font-bold">Single Origin Drip</h4>
+<span class="text-secondary font-semibold">₩ 7,000</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">매주 엄선된 원두로 정성껏 내린 핸드드립 커피.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col gap-4 group transition-all hover:translate-y-[-4px]">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Dense dark chocolate fudge cake with berry garnish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOaKG3w7TD08By8jCdnLW0C4wY0r0VZgKvk7B1QVqd8AY22vRGH9lQqEs3JcWh_QqwkiIdaw2gH4ufdOv8kBcyB2so11FyDHRjuaOnNsJvoF648Pknr17A1idprYqjAwAG4_ugdOFp0E195XUzY0LXvRGvFK1gBJM79xhATj-2ZAbd4dxzsFtLJL9lsfF9oBk3-n2RKOvQdbb4oPJrud73GZb-c1FveovYLYptLNi8Z--opNXNeMPSyMrv2Jf9wefBc91ZW_HZi5E"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline text-xl text-primary font-bold">Valrhona Fudge</h4>
+<span class="text-secondary font-semibold">₩ 8,000</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">발로나 초콜릿을 사용하여 꾸덕하고 진한 풍미의 케이크.</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 flex flex-col gap-4 group transition-all hover:translate-y-[-4px]">
+<div class="aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Clear green iced matcha tea with ice cubes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6yrkwjuJnJhlZa3d48EeD7yz1kpGLRPezZqRwm9ogyBLRfbLlEo_EjOSe6jJAh2AlMdi44C5Ba-k7kGsICTWqWMnppTxz3zEeK9WrRv_zucg9dmNolkMQw-wuAcVqco79dL5XpblVeNg-ruUsBbSTENZXX7VuY8oVH-zG0jay6VEkihMXD7EN_99Yty5vrlmIconf7squDRW9oBmajSMioxKEJuOK9LY4VlaFAqP2rHMIzLRMI3Fi7ZNBD93Mk0q31rq-k4Qpq3k"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-start">
+<h4 class="font-headline text-xl text-primary font-bold">Ceremonial Matcha</h4>
+<span class="text-secondary font-semibold">₩ 6,500</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed">교토 우지 지역의 프리미엄 말차를 사용한 말차 라떼.</p>
+</div>
+</div>
+</section>
+<!-- Footer Note -->
+<footer class="mt-20 text-center">
+<p class="text-outline text-xs uppercase tracking-widest font-label">Prices include VAT • All day brunch until 4PM</p>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-3 bg-[#fff9eb]/90 dark:bg-[#161e00]/90 backdrop-blur-2xl rounded-t-[24px] z-50 shadow-[0_-10px_40px_rgba(30,28,16,0.08)]">
+<a class="flex flex-col items-center justify-center text-[#161e00] dark:text-[#c9f236] bg-[#c9f236] dark:bg-[#c9f236]/20 rounded-full px-5 py-1.5 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="restaurant_menu">restaurant_menu</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-0.5">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="auto_stories">auto_stories</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-0.5">Story</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="location_on">location_on</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-0.5">Visit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="event_available">event_available</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-0.5">Book</span>
+</a>
+</nav>
+</body></html>

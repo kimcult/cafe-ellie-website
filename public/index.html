@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cafe Ellie</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Manrope:wght@400;500;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#333024",
+              "secondary-container": "#fcddc5",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#aed50d",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed": "#fcddc5",
+              "primary-fixed": "#c9f236",
+              "surface-bright": "#fff9eb",
+              "on-background": "#1e1c10",
+              "on-secondary-fixed-variant": "#574331",
+              "on-secondary-container": "#77604d",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#1e1c10",
+              "on-secondary": "#ffffff",
+              "background": "#fff9eb",
+              "on-secondary-fixed": "#28180a",
+              "tertiary": "#1e1b10",
+              "on-surface-variant": "#4e453e",
+              "surface-variant": "#e9e2d0",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "tertiary-fixed": "#e9e2d0",
+              "surface-container-highest": "#e9e2d0",
+              "on-tertiary-container": "#9d9887",
+              "primary-container": "#283400",
+              "inverse-surface": "#333024",
+              "surface-container": "#f4eedb",
+              "on-error-container": "#93000a",
+              "surface-container-high": "#efe8d5",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#84a300",
+              "surface": "#fff9eb",
+              "tertiary-fixed-dim": "#ccc6b4",
+              "inverse-on-surface": "#f7f0de",
+              "secondary": "#705a47",
+              "on-primary-fixed": "#171e00",
+              "on-tertiary-fixed-variant": "#4a4739",
+              "outline": "#80756d",
+              "secondary-fixed-dim": "#dec1aa",
+              "surface-tint": "#526600",
+              "inverse-primary": "#aed50d",
+              "primary": "#161e00",
+              "outline-variant": "#d2c4bb",
+              "surface-container-low": "#faf3e0",
+              "surface-dim": "#e0dac7",
+              "on-surface": "#1e1c10",
+              "on-primary-fixed-variant": "#3d4d00"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #fff9eb; color: #1e1c10; scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .cinematic-gradient { background: linear-gradient(to bottom, rgba(22, 30, 0, 0.2) 0%, rgba(22, 30, 0, 0.8) 100%); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .stagger-item.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax-bg {
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+
+        .cta-glow {
+            box-shadow: 0 0 0 0 rgba(201, 242, 54, 0.4);
+            animation: pulse-glow 3s infinite;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(201, 242, 54, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(201, 242, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(201, 242, 54, 0); }
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-orange-50/80 dark:bg-stone-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 max-w-screen-xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-900 dark:text-orange-50 cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-headline text-2xl font-bold text-stone-800 dark:text-stone-100">Cafe Ellie</h1>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-stone-900 transition-colors" href="#menu">Menu</a>
+<a class="font-label text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-stone-900 transition-colors" href="#story">Story</a>
+<a class="font-label text-[10px] uppercase tracking-widest text-stone-500 dark:text-stone-400 hover:text-stone-900 transition-colors" href="#location">Visit</a>
+<button class="bg-primary-fixed text-on-primary-fixed px-6 py-2 rounded-full font-bold text-xs uppercase tracking-widest hover:scale-95 transition-transform duration-200 cta-glow">Reserve</button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic close-up of steam rising from a fresh espresso cup" class="w-full h-full object-cover parallax-bg" data-speed="0.2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr4zQomVX-FGkXTvOqDI92edi9leL5Xfz3o2VI8ykjf3HqlNHwSiSfz3p7DuDcXd5n1Z-XapgMavbt_FkeA13SCSzKRHr3R2WhhUS7QRf_PqzcIMnxup9sc7ClGeRyGdHhKiMPl1jbylm1o__-JWdIipT-GbLS9xPEsnbURNdADnE2cNhkOpuiHVMdtB05OIuj0zdTtJlq1ywdqwCfcpS20rMPw8qHLHY1PV5wt1ZQ5gIUiNCCqom2QYf7RQIVdGQvOjmUH1-Wq60"/>
+<div class="absolute inset-0 cinematic-gradient"></div>
+</div>
+<div class="relative z-10 text-center px-6 reveal">
+<h2 class="font-headline text-6xl md:text-8xl font-bold text-white mb-4 tracking-tighter">Cafe Ellie</h2>
+<p class="text-white/90 text-lg md:text-2xl font-light mb-12 tracking-wide">Every Cup, A Moment</p>
+<a class="inline-flex items-center justify-center bg-primary-fixed text-on-primary-fixed px-10 py-5 rounded-full font-bold text-lg uppercase tracking-wider shadow-[0_0_30px_rgba(201,242,54,0.3)] cta-glow hover:scale-105 transition-all" href="#reserve">
+                Reserve a Table
+            </a>
+</div>
+</section>
+<!-- Menu Section -->
+<section class="py-24 px-6 bg-surface max-w-screen-xl mx-auto" id="menu">
+<div class="flex flex-col gap-12">
+<div class="space-y-4 reveal">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-secondary">Our Curated Selection</span>
+<h3 class="font-headline text-5xl md:text-6xl text-primary">메뉴</h3>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-4 reveal" style="transition-delay: 100ms">
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-bold text-sm whitespace-nowrap">Coffee</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-low text-on-surface font-medium text-sm whitespace-nowrap hover:bg-surface-container-highest transition-colors">Dessert</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-low text-on-surface font-medium text-sm whitespace-nowrap hover:bg-surface-container-highest transition-colors">Brunch</button>
+</div>
+<!-- Staggered Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="menu-grid">
+<!-- Item Card 1 -->
+<div class="stagger-item group bg-surface-container-lowest p-5 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-fixed/20 border-2 border-transparent hover:border-primary-fixed">
+<div class="aspect-square overflow-hidden rounded-xl mb-6">
+<img alt="Signature Latte with intricate milk art" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKQo67ont2RuS2nXdINyH4WJ9lTfdl55nlXeW0Xapda1KrQm2RHqAtMnDy6-wO8tP5oCXm5joMNK6DIM1VA7oibHTLhcCqqPQC24VqG7slKqNL-PK3mnr9GM3Ge521KCRFtZmOrHlUr29cnZbDQMCzajxOzn13VTq_To2141OdGCMiQT1gcc4BKLnIs8Ch1E4pgC_lWZsu4rTLKLXLHgxKoNLYkwIvrocUtniQ2udlEXRXAwfrBIu6HBgSFmsQZyr219PSUCo1YC4"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-2xl text-primary">Signature Latte</h4>
+<span class="font-bold text-primary">₩ 6,500</span>
+</div>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed">엘리만의 시그니처 블렌드로 만든 부드러운 카페라떼</p>
+</div>
+<!-- Item Card 2 -->
+<div class="stagger-item group bg-surface-container-lowest p-5 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-fixed/20 border-2 border-transparent hover:border-primary-fixed">
+<div class="aspect-square overflow-hidden rounded-xl mb-6">
+<img alt="Creamy hand drip coffee in ceramic cup" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7mHg_ow5dXQa0IKaG3_I88MHog8UsWA-_AqdvI0rPee_aH1Ee86iOqPC63fsMZUdLmVZyh6K_lxIF-a9WV63C1O_m6EbPJTsWh4aTnKaOfi0EdqD3pus-_2-DcxLAc1ztw5-k83i2DuTyOX79ibn9CFwepbo-Kyl0U0w8DkCTRfls11SN5aY8KcT7NnbIRTaqAKFnaHH7HlY7B9YH6gjMXc8dFt-p6ahqvjL-HhHjJcWYJo9GsZUwVJRLLtLqGHBXM4OFCdFMAYc"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-2xl text-primary">Hand Drip</h4>
+<span class="font-bold text-primary">₩ 7,000</span>
+</div>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed">매일 아침 로스팅한 원두로 내린 정성스러운 핸드드립</p>
+</div>
+<!-- Item Card 3 -->
+<div class="stagger-item group bg-surface-container-lowest p-5 rounded-xl transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary-fixed/20 border-2 border-transparent hover:border-primary-fixed">
+<div class="aspect-square overflow-hidden rounded-xl mb-6">
+<img alt="Freshly baked dark chocolate donut" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApY7neKaRRycdmQcWm6_KHawt1eTXPZ8bBLnV1AZLIg30v5pYwCqKPI28rDMhXB0tLQj720t0_eeuTTzByKUykVdLSGRRZbg5Zcd9oYPhqgjOBhzWvqUdE3A93Rh-i7qQuiN-2t0XSwfFzFe0Ec0jU7a9hf-VmSzNQ4ZQ0YHnPPwWTDjfXQvy2lMwXgkVr-A8CfoA1rShDdRzbNSxU1oVKYMUnwDJ_thXBF_Iho4lWm9cNCOXeQgi5C-TMRN3Y-gwT3r8VQ_upR5k"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline text-2xl text-primary">Cacao Donut</h4>
+<span class="font-bold text-primary">₩ 5,500</span>
+</div>
+<p class="text-on-surface-variant font-light text-sm leading-relaxed">진한 카카오 향이 가득한 매일 구운 수제 도넛</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Story Section -->
+<section class="py-32 px-6 bg-primary text-surface-container-lowest overflow-hidden" id="story">
+<div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center gap-20">
+<div class="w-full md:w-1/2 space-y-12 reveal">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-primary-fixed">Philosophy</span>
+<h3 class="font-headline text-5xl md:text-7xl leading-tight">시간이 머무는 곳, <br/>엘리의 이야기</h3>
+<p class="text-surface-variant/80 text-xl leading-relaxed font-light max-w-lg">
+                    우리는 단순히 커피를 제공하는 것을 넘어, 바쁜 일상 속에서 잠시 멈춰 서서 자신을 돌아볼 수 있는 고요한 시간을 큐레이션합니다. 
+                    따뜻한 빛과 정성스러운 손길이 닿은 공간에서 당신만의 순간을 발견해보세요.
+                </p>
+</div>
+<div class="w-full md:w-1/2 reveal" style="transition-delay: 200ms">
+<div class="relative group">
+<img alt="Atmospheric minimalist cafe interior" class="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4PEPyuoB2Ut-kPfboFV3Vr84sujyE6DkFUrKprrTkXuPez5cTnYdwkSQd9ywJoIGzla6qTmaZnpe33sNZvxruj4mO5jrhFFXoNyE6LUql1NtljoFC1EoOMRVv1ctnh9_zgQTpTL6fuDde0LToZJUOGKfwB1w2muRjmg8qA20Yl_BMrMPAggoc6Qknvt5iU8lEg4Tphj4aVTXCa1C-JM4TvMLL-d4YEoL5XK4P5pwlZP8JED4i1ND9MAkJlkOZnIKaRo9c1SKmRgo"/>
+<div class="absolute -bottom-10 -right-10 hidden lg:block w-64 h-64 border-4 border-primary-fixed rounded-xl -z-10 group-hover:translate-x-4 group-hover:translate-y-4 transition-transform duration-500"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="py-24 px-6 bg-surface max-w-screen-xl mx-auto" id="location">
+<div class="flex flex-col gap-12">
+<div class="space-y-4 reveal">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-secondary">Find Us</span>
+<h3 class="font-headline text-5xl md:text-6xl text-primary">오시는 길</h3>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<div class="lg:col-span-2 h-[450px] bg-surface-container-high rounded-xl overflow-hidden shadow-sm reveal">
+<img alt="Stylized map" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByuRv3jYbnTLpMZg_CylitkC8CIBovkrokHMmVPPQwX1YqFNhDZqNNC7x1vCyTQdOjRGP6SJ1tr9-mJ2AOlwpVlD0yjKjayxjgZNeX1Ji1xBEjuUtWYSeSDmv8nc5B8fRf5cqsUeq7Wf8E3TZr8NFivebvdrFO-mwFqAEpiihy0dEyXyKt-iyG23ls-Bzlg3hH0oU-QEyPGxaFGsaVjMz0ctILj2vguo37cAX09cocaJ83C517Uta1vi4c32BkkefUXZ-uvJQMcTk"/>
+</div>
+<div class="flex flex-col gap-6" id="location-cards">
+<div class="stagger-item bg-surface-container-low p-8 rounded-xl border-l-4 border-primary">
+<h5 class="font-headline text-xl mb-2">Address</h5>
+<p class="text-on-surface-variant font-light">서울특별시 강남구 신사동 123-45 <br/>엘리 빌딩 1층</p>
+</div>
+<div class="stagger-item bg-surface-container-low p-8 rounded-xl border-l-4 border-secondary">
+<h5 class="font-headline text-xl mb-2">Hours</h5>
+<div class="flex justify-between text-on-surface-variant font-light">
+<span>Mon - Fri</span>
+<span>08:00 - 22:00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant font-light">
+<span>Sat - Sun</span>
+<span>10:00 - 21:00</span>
+</div>
+</div>
+<div class="stagger-item bg-surface-container-low p-8 rounded-xl border-l-4 border-primary-fixed">
+<h5 class="font-headline text-xl mb-2">Parking</h5>
+<p class="text-on-surface-variant font-light">카페 건물 뒤편 전용 주차장 이용 가능 (발렛 서비스 제공)</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservation CTA Section -->
+<section class="py-40 px-6 bg-primary text-center relative overflow-hidden" id="reserve">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<img alt="Background pattern" class="w-full h-full object-cover parallax-bg" data-speed="0.15" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKre-enj3RycoWXXl_0WjbGDTqPyFJktz0NF7blrf3BGvdMHyCOyVZom4YKewgL8xS2kCvDARN1IGUUlDIWaJWfgeQVUi5vAoj_2O7t5X5G77d_s9roE5ej8uYr_Vc4YzxmkfOwZ4ycUS2Otr9Yl1E9qGpYYCXty21WqlvIynWc9PKNemYec8c_tTY3wp5iLOTVT17Vh28B0ArOXSg2sndfSvGOKCQx-MO39XIPUyeKCjGczl3qcAGzWKVXrjfzKb5-AVip06fhQQ"/>
+</div>
+<div class="relative z-10 max-w-2xl mx-auto reveal">
+<h3 class="font-headline text-5xl md:text-7xl text-white mb-12">Your Table Awaits</h3>
+<button class="bg-primary-fixed text-on-primary-fixed px-12 py-6 rounded-full font-bold text-xl uppercase tracking-widest shadow-[0_0_50px_rgba(201,242,54,0.4)] hover:scale-105 active:scale-95 transition-all cta-glow">
+                Make a Reservation
+            </button>
+</div>
+</section>
+<!-- Footer Space -->
+<footer class="h-32 bg-primary"></footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] md:w-auto md:min-w-[400px] bg-lime-400 dark:bg-lime-500 rounded-full z-50 shadow-[0_0_20px_rgba(201,242,54,0.4)] flex justify-around items-center h-16 px-4">
+<a class="flex items-center justify-center text-stone-900 px-6 py-3 w-full hover:brightness-110 transition-all" href="#location">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</a>
+<a class="flex items-center justify-center bg-stone-900 text-lime-400 rounded-full px-6 py-3 w-full scale-[0.96] transition-transform duration-150 animate-pulse" href="#reserve">
+<span class="material-symbols-outlined mr-2" data-icon="local_cafe">local_cafe</span>
+<span class="font-sans font-bold text-xs uppercase">Reserve</span>
+</a>
+</nav>
+<script>
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const items = entry.target.querySelectorAll('.stagger-item');
+                    items.forEach((item, index) => {
+                        setTimeout(() => {
+                            item.classList.add('active');
+                        }, index * 150);
+                    });
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Initialize Observers
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        
+        // Target containers for staggered children
+        const staggerContainers = ['#menu-grid', '#location-cards'];
+        staggerContainers.forEach(id => {
+            const el = document.querySelector(id);
+            if (el) staggerObserver.observe(el);
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.parallax-bg').forEach(bg => {
+                const speed = bg.getAttribute('data-speed') || 0.2;
+                const offset = scrolled * speed;
+                bg.style.transform = `translateY(${offset}px)`;
+            });
+        });
+    </script>
+</body></html>

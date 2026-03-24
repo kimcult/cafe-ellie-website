@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#333024",
+              "on-error": "#ffffff",
+              "secondary-fixed-dim": "#dec1aa",
+              "tertiary-fixed-dim": "#ccc6b4",
+              "surface-container": "#f4eedb",
+              "secondary-container": "#fcddc5",
+              "tertiary-fixed": "#e9e2d0",
+              "primary-fixed": "#c9f236",
+              "on-surface-variant": "#4e453e",
+              "inverse-surface": "#333024",
+              "on-primary-fixed": "#171e00",
+              "primary-container": "#283400",
+              "on-secondary-fixed": "#28180a",
+              "outline-variant": "#d2c4bb",
+              "surface-variant": "#e9e2d0",
+              "on-primary": "#ffffff",
+              "surface-dim": "#e0dac7",
+              "surface-bright": "#fff9eb",
+              "inverse-primary": "#aed50d",
+              "surface-tint": "#526600",
+              "outline": "#80756d",
+              "on-primary-fixed-variant": "#3d4d00",
+              "surface-container-low": "#faf3e0",
+              "on-background": "#1e1c10",
+              "on-tertiary-container": "#9d9887",
+              "on-secondary-fixed-variant": "#574331",
+              "on-secondary": "#ffffff",
+              "background": "#fff9eb",
+              "on-tertiary-fixed-variant": "#4a4739",
+              "error-container": "#ffdad6",
+              "surface": "#fff9eb",
+              "secondary-fixed": "#fcddc5",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e9e2d0",
+              "secondary": "#705a47",
+              "primary": "#161e00",
+              "on-error-container": "#93000a",
+              "on-surface": "#1e1c10",
+              "on-secondary-container": "#77604d",
+              "tertiary": "#1e1b10",
+              "inverse-on-surface": "#f7f0de",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed-dim": "#aed50d",
+              "on-tertiary-fixed": "#1e1c10",
+              "on-primary-container": "#84a300",
+              "surface-container-high": "#efe8d5"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .haptic-feedback:active {
+            transform: scale(0.95);
+        }
+        
+        /* Reveal Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+        }
+
+        .reveal.visible {
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Delay Utilities */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+
+        /* Card Hover Lift */
+        .card-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .card-lift:hover, .card-lift:active {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fff9eb]/80 dark:bg-[#161e00]/80 backdrop-blur-xl shadow-[0_40px_40px_-15px_rgba(30,28,16,0.06)]">
+<div class="flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity">menu</span>
+</div>
+<h1 class="font-headline italic text-2xl tracking-tight text-[#161e00] dark:text-[#fff9eb]">Ellie</h1>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden hover:opacity-80 transition-opacity cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqR3swrPm3mGtOaKiqrqJuUsi4zaiHixeZqnOyrh3curB4ue6Kuu0HTxhS6V8GuZGcAqP3uc5cKXTI9xu4MEkiPHH7tA8pTrIOrWiD6fp0g-Dzyn2wckg3A0KTAk5hFNn7GqPETS6XmogMAYr65Tu3Q85sRLyWh0QBSIF2oQbqViYDnEnrtemkdpZSdRjtFFWTfzCUvgg3Jl3p08wtVU5DDvjYUCSkuDdax6trRYDTIqPVYvSO1-7s806a4PaoT6tErb2Wl1PhN9s"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-4xl mx-auto space-y-12 overflow-x-hidden">
+<!-- Header Section -->
+<section class="text-center space-y-4 reveal">
+<span class="font-label uppercase tracking-[0.2em] text-xs font-bold text-secondary">Visit Our Sanctuary</span>
+<h2 class="font-headline text-5xl md:text-6xl text-primary leading-tight">Finding Ellie</h2>
+</section>
+<!-- Large Rounded Map Container -->
+<section class="relative h-[400px] w-full rounded-2xl overflow-hidden shadow-sm reveal delay-100">
+<div class="absolute inset-0 bg-surface-container-high flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Minimal map view of city streets" data-location="Seoul, South Korea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByR4HGMRRtaNQ5ef2An_0IQmHfLoFVCYyTX8uPvgyeKiOBBRUNXRAvCUw8n29c6VBworHYB0N8HpdBKTD0m6-iVJpHwPwVPX_VwL_7k78n-_gwhqPS4JcBIXseRDzT05BdRLYA3I7ZaPZik92teWtvCcu7M8m3gLFA7tzK-HJPy6kxODMRGzhTJinKycJH5kLuRNa5rO9nrNkzvlkynijGHmkK6fuDdeIdNhUbjKqOgFrIwOpOQRA2drD_rHf-EgKTNsAt3csa190"/>
+<!-- Map Marker Overlay -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="bg-primary text-primary-fixed p-3 rounded-full shadow-xl">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="mt-2 bg-surface px-4 py-2 rounded-full shadow-lg border border-outline-variant/20">
+<p class="font-bold text-sm">Cafe Ellie</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Bento Grid (Toss Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Address Card -->
+<div class="bg-surface-container-low p-8 rounded-2xl space-y-4 hover:bg-surface-container transition-colors group reveal delay-100 card-lift">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary text-2xl">location_on</span>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward</span>
+</div>
+<div>
+<h3 class="font-label text-xs uppercase tracking-widest text-secondary font-bold mb-1">Address</h3>
+<p class="text-xl font-semibold text-primary">128 Seongsu-dong, Seoul, KR</p>
+</div>
+</div>
+<!-- Opening Hours Card -->
+<div class="bg-surface-container-low p-8 rounded-2xl space-y-4 hover:bg-surface-container transition-colors reveal delay-200 card-lift">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary text-2xl">schedule</span>
+<span class="bg-primary-fixed/20 text-on-primary-fixed px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Open Now</span>
+</div>
+<div>
+<h3 class="font-label text-xs uppercase tracking-widest text-secondary font-bold mb-1">Opening Hours</h3>
+<p class="text-xl font-semibold text-primary">08:00 AM — 10:00 PM</p>
+</div>
+</div>
+<!-- Parking Info Card -->
+<div class="bg-surface-container-low p-8 rounded-2xl space-y-4 hover:bg-surface-container transition-colors reveal delay-300 card-lift">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-secondary text-2xl">local_parking</span>
+</div>
+<div>
+<h3 class="font-label text-xs uppercase tracking-widest text-secondary font-bold mb-1">Parking</h3>
+<p class="text-xl font-semibold text-primary">Valet available on Weekends</p>
+</div>
+</div>
+<!-- Get Directions - Primary CTA -->
+<button class="bg-primary-fixed text-on-primary-fixed p-8 rounded-2xl flex items-center justify-between group hover:opacity-90 transition-all haptic-feedback reveal delay-400 card-lift">
+<div class="text-left">
+<h3 class="font-label text-xs uppercase tracking-widest text-on-primary-fixed/60 font-bold mb-1">Navigation</h3>
+<p class="text-xl font-extrabold">Get Directions</p>
+</div>
+<div class="bg-on-primary-fixed text-primary-fixed p-4 rounded-full">
+<span class="material-symbols-outlined text-2xl">directions</span>
+</div>
+</button>
+</section>
+<!-- Social & Contact -->
+<section class="pt-12 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-start gap-8 reveal">
+<div class="space-y-4">
+<h4 class="font-headline italic text-2xl text-primary">Connect with us</h4>
+<div class="flex gap-6">
+<a class="text-secondary hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">call</span>
+<span class="font-medium">+82 2-123-4567</span>
+</a>
+<a class="text-secondary hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">mail</span>
+<span class="font-medium">hello@cafeellie.com</span>
+</a>
+</div>
+</div>
+<div class="flex gap-4">
+<a class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined">camera</span>
+</a>
+<a class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary hover:bg-primary-fixed hover:text-on-primary-fixed transition-all" href="#">
+<span class="material-symbols-outlined">share</span>
+</a>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-[#fff9eb]/90 dark:bg-[#161e00]/90 backdrop-blur-2xl rounded-t-[24px] shadow-[0_-10px_40px_rgba(30,28,16,0.08)]">
+<div class="flex justify-around items-center px-4 pb-6 pt-3">
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">restaurant_menu</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-1">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-1">Story</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#161e00] dark:text-[#c9f236] bg-[#c9f236] dark:bg-[#c9f236]/20 rounded-full px-5 py-1.5 transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-1">Visit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#705a47] dark:text-[#e9e2d0]/60 px-5 py-1.5 hover:bg-[#faf3e0] dark:hover:bg-[#2a3600] rounded-full transition-all active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-sans uppercase tracking-[0.05rem] text-[10px] font-medium mt-1">Book</span>
+</a>
+</div>
+</nav>
+<script>
+        // Simple Intersection Observer for reveal animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body></html>

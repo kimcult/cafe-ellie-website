@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html class="light" lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cafe Ellie — Reservation</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "tertiary-container": "#333024",
+          "secondary-container": "#fcddc5",
+          "surface-container-lowest": "#ffffff",
+          "primary-fixed-dim": "#aed50d",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed": "#fcddc5",
+          "primary-fixed": "#c9f236",
+          "surface-bright": "#fff9eb",
+          "on-background": "#1e1c10",
+          "on-secondary-fixed-variant": "#574331",
+          "on-secondary-container": "#77604d",
+          "on-primary": "#ffffff",
+          "on-tertiary-fixed": "#1e1c10",
+          "on-secondary": "#ffffff",
+          "background": "#fff9eb",
+          "on-secondary-fixed": "#28180a",
+          "tertiary": "#1e1b10",
+          "on-surface-variant": "#4e453e",
+          "surface-variant": "#e9e2d0",
+          "on-error": "#ffffff",
+          "error": "#ba1a1a",
+          "tertiary-fixed": "#e9e2d0",
+          "surface-container-highest": "#e9e2d0",
+          "on-tertiary-container": "#9d9887",
+          "primary-container": "#283400",
+          "inverse-surface": "#333024",
+          "surface-container": "#f4eedb",
+          "on-error-container": "#93000a",
+          "surface-container-high": "#efe8d5",
+          "error-container": "#ffdad6",
+          "on-primary-container": "#84a300",
+          "surface": "#fff9eb",
+          "tertiary-fixed-dim": "#ccc6b4",
+          "inverse-on-surface": "#f7f0de",
+          "secondary": "#705a47",
+          "on-primary-fixed": "#171e00",
+          "on-tertiary-fixed-variant": "#4a4739",
+          "outline": "#80756d",
+          "secondary-fixed-dim": "#dec1aa",
+          "surface-tint": "#526600",
+          "inverse-primary": "#aed50d",
+          "primary": "#161e00",
+          "outline-variant": "#d2c4bb",
+          "surface-container-low": "#faf3e0",
+          "surface-dim": "#e0dac7",
+          "on-surface": "#1e1c10",
+          "on-primary-fixed-variant": "#3d4d00"
+        },
+        fontFamily: {
+          "headline": ["Noto Serif", "serif"],
+          "body": ["Manrope", "sans-serif"],
+          "label": ["Manrope", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  body { background-color: #fff9eb; color: #1e1c10; scroll-behavior: smooth; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .material-symbols-outlined.filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-item {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stagger-item.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cta-glow {
+    box-shadow: 0 0 0 0 rgba(201, 242, 54, 0.4);
+    animation: pulse-glow 3s infinite;
+  }
+  @keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(201, 242, 54, 0.6); }
+    70% { box-shadow: 0 0 0 18px rgba(201, 242, 54, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 242, 54, 0); }
+  }
+
+  @keyframes float-in {
+    0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .float-in { animation: float-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  .date-card { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .date-card:active { transform: scale(0.92); }
+  .date-card.selected { transform: scale(1.05); }
+
+  .time-slot { transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .time-slot:active:not(.disabled) { transform: scale(0.93); }
+
+  .stepper-btn { transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  .stepper-btn:active { transform: scale(0.85); }
+
+  body { min-height: max(884px, 100dvh); }
+</style>
+</head>
+<body class="font-body selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#fff9eb]/85 backdrop-blur-2xl border-b border-outline-variant/10">
+  <div class="flex justify-between items-center px-6 py-4 max-w-screen-xl mx-auto">
+    <div class="flex items-center gap-4">
+      <button class="text-primary hover:opacity-70 transition-opacity active:scale-90 duration-200">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1 class="font-headline text-2xl italic text-primary tracking-tight">Ellie</h1>
+    </div>
+    <div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden ring-2 ring-outline-variant/20">
+      <img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBl70fUXQuPuxZchQgUN-dCeIvJOjdA9CGJXZ6Z07oPX0DUAER9jdwJsrl_Ez16H0FeE4sVKYPSiBh94TajxnsWR0GsustmuuBrq1WIQWrZRzw72AW2Hsf8KU1oyfpLjqoksDi-f0bXXUP3AeCYKy6M9y6QA6KZ0zvR7mtzYw1dXldNnJQoqfd-yrgLT61zK2GL55CnSzM5In34pcT8V4A7zIGBHoFcEpo_g8d-jmZUE1jRM_tmiLaZb2v3oG3bL6qZsB29NyJM8eQ"/>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Mini — Atmospheric Header -->
+<section class="relative pt-20 pb-8 px-6 overflow-hidden">
+  <div class="absolute inset-0 opacity-[0.04]">
+    <img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr4zQomVX-FGkXTvOqDI92edi9leL5Xfz3o2VI8ykjf3HqlNHwSiSfz3p7DuDcXd5n1Z-XapgMavbt_FkeA13SCSzKRHr3R2WhhUS7QRf_PqzcIMnxup9sc7ClGeRyGdHhKiMPl1jbylm1o__-JWdIipT-GbLS9xPEsnbURNdADnE2cNhkOpuiHVMdtB05OIuj0zdTtJlq1ywdqwCfcpS20rMPw8qHLHY1PV5wt1ZQ5gIUiNCCqom2QYf7RQIVdGQvOjmUH1-Wq60"/>
+  </div>
+  <div class="relative max-w-2xl mx-auto pt-8 reveal">
+    <span class="font-label text-[10px] uppercase tracking-[0.25em] text-secondary font-bold mb-3 block">Reservations</span>
+    <h2 class="font-headline text-[40px] leading-[1.15] font-bold text-primary mb-3">
+      Reserve your table<br/>
+      <span class="italic text-secondary font-normal text-[36px]">at the Hearth</span>
+    </h2>
+    <p class="text-on-surface-variant text-base leading-relaxed max-w-sm">
+      따뜻한 빛 아래, 정성스럽게 큐레이션된 공간에서<br class="hidden sm:block"/>당신만의 순간을 예약하세요.
+    </p>
+  </div>
+</section>
+
+<main class="px-6 max-w-2xl mx-auto pb-48">
+  <div class="space-y-10">
+
+    <!-- Date Selection -->
+    <section class="reveal" style="transition-delay: 100ms">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-headline text-lg font-bold text-primary">Select Date</h3>
+        <div class="flex items-center gap-1.5 text-secondary">
+          <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+          <span class="text-sm font-medium">March 2026</span>
+        </div>
+      </div>
+      <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-1 px-1" id="date-scroll">
+        <!-- Date Cards -->
+        <button class="date-card selected flex-shrink-0 w-[68px] h-[92px] bg-primary text-primary-fixed rounded-2xl flex flex-col items-center justify-center shadow-lg shadow-primary/20">
+          <span class="text-[10px] font-label uppercase tracking-widest opacity-70 mb-1">Mon</span>
+          <span class="text-[28px] font-bold leading-none">23</span>
+          <div class="w-1 h-1 rounded-full bg-primary-fixed mt-1.5"></div>
+        </button>
+        <button class="date-card flex-shrink-0 w-[68px] h-[92px] bg-surface-container-low text-on-surface rounded-2xl flex flex-col items-center justify-center hover:bg-surface-container-highest">
+          <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1">Tue</span>
+          <span class="text-[28px] font-bold leading-none">24</span>
+        </button>
+        <button class="date-card flex-shrink-0 w-[68px] h-[92px] bg-surface-container-low text-on-surface rounded-2xl flex flex-col items-center justify-center hover:bg-surface-container-highest">
+          <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1">Wed</span>
+          <span class="text-[28px] font-bold leading-none">25</span>
+        </button>
+        <button class="date-card flex-shrink-0 w-[68px] h-[92px] bg-surface-container-low text-on-surface rounded-2xl flex flex-col items-center justify-center hover:bg-surface-container-highest">
+          <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1">Thu</span>
+          <span class="text-[28px] font-bold leading-none">26</span>
+        </button>
+        <button class="date-card flex-shrink-0 w-[68px] h-[92px] bg-surface-container-low text-on-surface rounded-2xl flex flex-col items-center justify-center hover:bg-surface-container-highest">
+          <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1">Fri</span>
+          <span class="text-[28px] font-bold leading-none">27</span>
+        </button>
+        <button class="date-card flex-shrink-0 w-[68px] h-[92px] bg-surface-container-low text-on-surface rounded-2xl flex flex-col items-center justify-center hover:bg-surface-container-highest">
+          <span class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant mb-1">Sat</span>
+          <span class="text-[28px] font-bold leading-none">28</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Guest Counter — Toss-style Stepper -->
+    <section class="reveal" style="transition-delay: 200ms">
+      <div class="bg-surface-container-low/80 backdrop-blur-sm p-8 rounded-2xl border border-outline-variant/5">
+        <h3 class="font-headline text-lg font-bold text-primary text-center mb-6">How many guests?</h3>
+        <div class="flex items-center justify-center gap-10">
+          <button class="stepper-btn w-14 h-14 rounded-full bg-surface-container-highest text-primary flex items-center justify-center hover:bg-surface-container-high shadow-sm">
+            <span class="material-symbols-outlined text-[22px]">remove</span>
+          </button>
+          <div class="text-center">
+            <span class="text-6xl font-headline font-bold text-primary block leading-none">2</span>
+          </div>
+          <button class="stepper-btn w-14 h-14 rounded-full bg-primary text-primary-fixed flex items-center justify-center hover:opacity-90 shadow-lg shadow-primary/20">
+            <span class="material-symbols-outlined text-[22px]">add</span>
+          </button>
+        </div>
+        <p class="mt-5 text-on-surface-variant text-sm text-center font-medium">Standard table for 2–4 people</p>
+      </div>
+    </section>
+
+    <!-- Time Slots — Bento Grid -->
+    <section class="reveal" style="transition-delay: 300ms">
+      <h3 class="font-headline text-lg font-bold text-primary mb-5">Preferred Time</h3>
+      <div class="grid grid-cols-3 gap-3" id="time-grid">
+        <button class="time-slot bg-surface-container-lowest border border-outline-variant/10 py-4 rounded-xl text-center font-bold text-on-surface hover:bg-primary hover:text-primary-fixed hover:border-transparent hover:shadow-lg hover:shadow-primary/10">
+          09:00
+        </button>
+        <button class="time-slot bg-surface-container-lowest border border-outline-variant/10 py-4 rounded-xl text-center font-bold text-on-surface hover:bg-primary hover:text-primary-fixed hover:border-transparent hover:shadow-lg hover:shadow-primary/10">
+          10:30
+        </button>
+        <button class="time-slot selected bg-primary text-primary-fixed py-4 rounded-xl text-center font-bold shadow-lg shadow-primary/15 scale-[1.03]">
+          12:00
+        </button>
+        <button class="time-slot bg-surface-container-lowest border border-outline-variant/10 py-4 rounded-xl text-center font-bold text-on-surface hover:bg-primary hover:text-primary-fixed hover:border-transparent hover:shadow-lg hover:shadow-primary/10">
+          13:30
+        </button>
+        <button class="time-slot bg-surface-container-lowest border border-outline-variant/10 py-4 rounded-xl text-center font-bold text-on-surface hover:bg-primary hover:text-primary-fixed hover:border-transparent hover:shadow-lg hover:shadow-primary/10">
+          15:00
+        </button>
+        <button class="time-slot disabled bg-surface-container-low border border-outline-variant/5 py-4 rounded-xl text-center font-bold text-on-surface-variant/30 cursor-not-allowed">
+          17:00
+        </button>
+      </div>
+    </section>
+
+    <!-- Reservation Summary Card -->
+    <section class="reveal" style="transition-delay: 400ms">
+      <div class="bg-surface-container-high/60 backdrop-blur-sm p-6 rounded-2xl border border-outline-variant/10 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-primary-fixed via-primary-fixed-dim to-transparent"></div>
+        <div class="flex items-start gap-4">
+          <div class="p-3 bg-primary-fixed/15 rounded-xl text-primary flex-shrink-0">
+            <span class="material-symbols-outlined filled text-[24px]">event_available</span>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-headline font-bold text-primary text-base mb-3">Reservation Summary</h4>
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                <span class="material-symbols-outlined text-[16px] text-secondary">calendar_today</span>
+                <span class="font-medium">Monday, March 23, 2026</span>
+              </div>
+              <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                <span class="material-symbols-outlined text-[16px] text-secondary">schedule</span>
+                <span class="font-medium">12:00 PM</span>
+              </div>
+              <div class="flex items-center gap-3 text-on-surface-variant text-sm">
+                <span class="material-symbols-outlined text-[16px] text-secondary">group</span>
+                <span class="font-medium">2 Guests</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Requests -->
+    <section class="reveal" style="transition-delay: 450ms">
+      <h3 class="font-headline text-lg font-bold text-primary mb-4">Special Requests</h3>
+      <div class="relative">
+        <textarea class="w-full bg-surface-container-lowest border border-outline-variant/15 rounded-2xl p-5 text-on-surface text-sm font-medium placeholder:text-on-surface-variant/40 resize-none focus:outline-none focus:ring-2 focus:ring-primary-fixed focus:border-transparent transition-all" rows="3" placeholder="알레르기, 기념일, 창가석 등 요청사항을 남겨주세요..."></textarea>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Fixed Bottom CTA -->
+<div class="fixed bottom-[88px] left-0 w-full px-6 pb-4 pt-6 bg-gradient-to-t from-background via-background/95 to-transparent z-40">
+  <button class="w-full h-[56px] bg-primary-fixed text-on-primary-fixed rounded-full font-bold text-base shadow-2xl shadow-primary-fixed/30 flex items-center justify-center gap-2.5 active:scale-[0.97] hover:opacity-95 transition-all cta-glow">
+    Confirm Reservation
+    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+  </button>
+</div>
+
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-5 pb-7 pt-3 bg-[#fff9eb]/92 backdrop-blur-2xl rounded-t-[28px] z-50 shadow-[0_-8px_40px_rgba(30,28,16,0.06)] border-t border-outline-variant/5">
+  <a href="cafe-ellie-hero.html" class="flex flex-col items-center justify-center text-secondary/60 px-4 py-1.5 rounded-full transition-all hover:text-secondary">
+    <span class="material-symbols-outlined text-[22px]" data-icon="restaurant_menu">restaurant_menu</span>
+    <span class="font-label uppercase tracking-[0.06em] text-[10px] font-semibold mt-0.5">Menu</span>
+  </a>
+  <a href="cafe-ellie-story.html" class="flex flex-col items-center justify-center text-secondary/60 px-4 py-1.5 rounded-full transition-all hover:text-secondary">
+    <span class="material-symbols-outlined text-[22px]" data-icon="auto_stories">auto_stories</span>
+    <span class="font-label uppercase tracking-[0.06em] text-[10px] font-semibold mt-0.5">Story</span>
+  </a>
+  <a href="cafe-ellie-location.html" class="flex flex-col items-center justify-center text-secondary/60 px-4 py-1.5 rounded-full transition-all hover:text-secondary">
+    <span class="material-symbols-outlined text-[22px]" data-icon="location_on">location_on</span>
+    <span class="font-label uppercase tracking-[0.06em] text-[10px] font-semibold mt-0.5">Visit</span>
+  </a>
+  <a href="cafe-ellie-reservation.html" class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-5 py-1.5 shadow-sm shadow-primary-fixed/20 transition-all">
+    <span class="material-symbols-outlined filled text-[22px]" data-icon="event_available">event_available</span>
+    <span class="font-label uppercase tracking-[0.06em] text-[10px] font-bold mt-0.5">Book</span>
+  </a>
+</nav>
+
+<script>
+  // Intersection Observer for Scroll Animations
+  const observerOptions = {
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  };
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Date Card Selection
+  document.querySelectorAll('.date-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.date-card').forEach(c => {
+        c.classList.remove('selected', 'bg-primary', 'text-primary-fixed', 'shadow-lg', 'shadow-primary/20');
+        c.classList.add('bg-surface-container-low', 'text-on-surface');
+        const dot = c.querySelector('.w-1');
+        if (dot) dot.remove();
+      });
+      card.classList.remove('bg-surface-container-low', 'text-on-surface');
+      card.classList.add('selected', 'bg-primary', 'text-primary-fixed', 'shadow-lg', 'shadow-primary/20');
+      if (!card.querySelector('.w-1')) {
+        const dot = document.createElement('div');
+        dot.className = 'w-1 h-1 rounded-full bg-primary-fixed mt-1.5';
+        card.appendChild(dot);
+      }
+    });
+  });
+
+  // Time Slot Selection
+  document.querySelectorAll('.time-slot:not(.disabled)').forEach(slot => {
+    slot.addEventListener('click', () => {
+      document.querySelectorAll('.time-slot').forEach(s => {
+        if (!s.classList.contains('disabled')) {
+          s.classList.remove('selected', 'bg-primary', 'text-primary-fixed', 'shadow-lg', 'shadow-primary/15', 'scale-[1.03]');
+          s.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant/10', 'text-on-surface');
+        }
+      });
+      slot.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant/10', 'text-on-surface');
+      slot.classList.add('selected', 'bg-primary', 'text-primary-fixed', 'shadow-lg', 'shadow-primary/15', 'scale-[1.03]');
+    });
+  });
+
+  // Guest Counter
+  const guestCount = document.querySelector('.text-6xl');
+  const [minusBtn, plusBtn] = document.querySelectorAll('.stepper-btn');
+  let guests = 2;
+
+  minusBtn.addEventListener('click', () => {
+    if (guests > 1) {
+      guests--;
+      guestCount.textContent = guests;
+    }
+  });
+
+  plusBtn.addEventListener('click', () => {
+    if (guests < 12) {
+      guests++;
+      guestCount.textContent = guests;
+    }
+  });
+</script>
+</body></html>
